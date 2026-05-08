@@ -1,1 +1,1417 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kemi 2 – Studieportal VT26</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --accent2: #3fb950;
+  --accent3: #d29922;
+  --accent4: #f78166;
+  --accent5: #bc8cff;
+  --red: #ff7b72;
+  --teal: #39d353;
+}
 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── HERO ─────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(88,166,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 90%, rgba(188,140,255,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 10% 70%, rgba(63,185,80,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* floating molecules */
+.molecule {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.07;
+  animation: float 8s ease-in-out infinite;
+}
+.m1 { width:300px; height:300px; background: var(--accent); top:-80px; left:-60px; animation-delay:0s; }
+.m2 { width:180px; height:180px; background: var(--accent5); bottom: 10%; right: 5%; animation-delay:2s; }
+.m3 { width:120px; height:120px; background: var(--accent2); top: 40%; left: 5%; animation-delay:4s; }
+.m4 { width:220px; height:220px; background: var(--accent3); bottom: -60px; left: 30%; animation-delay:1s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-20px) scale(1.04); }
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(88,166,255,0.12);
+  border: 1px solid rgba(88,166,255,0.3);
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .35rem 1rem;
+  border-radius: 2rem;
+  margin-bottom: 1.5rem;
+  animation: fadeUp .6s .1s both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  background: linear-gradient(135deg, #e6edf3 30%, var(--accent) 70%, var(--accent5) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  animation: fadeUp .6s .2s both;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 560px;
+  animation: fadeUp .6s .35s both;
+}
+
+.hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: center;
+  margin-top: 2.5rem;
+  animation: fadeUp .6s .5s both;
+}
+
+.hero-nav a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem 1.2rem;
+  border-radius: .6rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 500;
+  transition: border-color .2s, background .2s, transform .15s;
+}
+.hero-nav a:hover { border-color: var(--accent); background: rgba(88,166,255,0.08); transform: translateY(-2px); }
+.hero-nav a .dot { width:8px; height:8px; border-radius: 50%; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ─── SECTIONS ───────────────────────────────────── */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  margin-bottom: .4rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  font-size: 1rem;
+}
+
+/* ─── CARDS GRID ──────────────────────────────────── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+.card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.card-icon {
+  width: 36px; height: 36px;
+  border-radius: .5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card-body { padding: 1.25rem 1.5rem; font-size: .9rem; color: var(--muted); line-height: 1.7; }
+.card-body strong { color: var(--text); }
+
+/* ─── TABS ────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: .75rem;
+}
+
+.tab-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .875rem;
+  font-weight: 500;
+  padding: .4rem .9rem;
+  border-radius: .5rem;
+  cursor: pointer;
+  transition: all .2s;
+}
+.tab-btn:hover { color: var(--text); border-color: var(--border); }
+.tab-btn.active { background: rgba(88,166,255,0.12); border-color: rgba(88,166,255,0.3); color: var(--accent); }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn .3s ease; }
+
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+/* ─── FORMULA BOX ─────────────────────────────────── */
+.formula-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent3);
+  border-radius: .5rem;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-family: 'DM Mono', monospace;
+  font-size: .9rem;
+  color: var(--accent3);
+  overflow-x: auto;
+}
+
+.formula-box .comment { color: var(--muted); font-style: italic; font-family: 'DM Sans', sans-serif; font-size: .8rem; }
+
+/* ─── ACCORDION ───────────────────────────────────── */
+.accordion { border: 1px solid var(--border); border-radius: .75rem; overflow: hidden; margin-bottom: .5rem; }
+.accordion-header {
+  width: 100%;
+  background: var(--surface);
+  border: none;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background .2s;
+}
+.accordion-header:hover { background: var(--surface2); }
+.accordion-header .chevron { transition: transform .25s; font-size: .8rem; color: var(--muted); }
+.accordion.open .accordion-header .chevron { transform: rotate(180deg); }
+.accordion-body { display: none; padding: 1.25rem; border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); line-height: 1.8; }
+.accordion.open .accordion-body { display: block; }
+
+/* ─── QUIZ ─────────────────────────────────────────── */
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.quiz-q { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem; }
+.quiz-options { display: flex; flex-direction: column; gap: .6rem; }
+
+.quiz-opt {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  padding: .75rem 1rem;
+  cursor: pointer;
+  font-size: .9rem;
+  text-align: left;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  transition: all .15s;
+  width: 100%;
+}
+.quiz-opt:hover { border-color: var(--accent); background: rgba(88,166,255,0.06); }
+.quiz-opt.correct { border-color: var(--accent2); background: rgba(63,185,80,0.1); color: var(--accent2); }
+.quiz-opt.wrong   { border-color: var(--red); background: rgba(255,123,114,0.08); color: var(--red); }
+.quiz-opt:disabled { cursor: default; }
+
+.quiz-feedback {
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  font-size: .875rem;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.good { background: rgba(63,185,80,0.1); border: 1px solid rgba(63,185,80,0.3); color: var(--accent2); }
+.quiz-feedback.bad  { background: rgba(255,123,114,0.08); border: 1px solid rgba(255,123,114,0.3); color: var(--red); }
+
+.quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+.quiz-count { font-size: .8rem; color: var(--muted); }
+
+.btn {
+  background: var(--accent);
+  color: #0d1117;
+  border: none;
+  padding: .6rem 1.4rem;
+  border-radius: .5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: .875rem;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.btn:hover { opacity: .85; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.secondary { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+
+/* ─── GLOSSARY ────────────────────────────────────── */
+.glossary-search {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem;
+  padding: .75rem 1.1rem;
+  margin-bottom: 1.5rem;
+  outline: none;
+  transition: border-color .2s;
+}
+.glossary-search:focus { border-color: var(--accent); }
+.glossary-search::placeholder { color: var(--muted); }
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: .75rem;
+}
+
+.glossary-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  padding: .9rem 1.1rem;
+  transition: border-color .15s;
+}
+.glossary-item:hover { border-color: var(--accent5); }
+.glossary-item .term { font-weight: 600; font-size: .9rem; color: var(--text); margin-bottom: .25rem; }
+.glossary-item .def  { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+
+/* ─── DIVIDER ─────────────────────────────────────── */
+.divider {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ─── PROGRESS BAR ───────────────────────────────── */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent5));
+  z-index: 100;
+  transition: width .1s;
+}
+
+/* ─── NAV BAR ─────────────────────────────────────── */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  background: rgba(13,17,23,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: .75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(-100%);
+  transition: transform .3s;
+}
+.topnav.visible { transform: translateY(0); }
+.topnav-logo { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+.topnav-links { display: flex; gap: 1.5rem; }
+.topnav-links a { color: var(--muted); text-decoration: none; font-size: .85rem; transition: color .15s; }
+.topnav-links a:hover { color: var(--text); }
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 640px) {
+  .topnav-links { display: none; }
+  .hero-nav a span { display: none; }
+}
+
+/* ─── TABLE ────────────────────────────────────────── */
+.chem-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+  margin-top: .75rem;
+}
+.chem-table th {
+  background: var(--surface2);
+  color: var(--accent);
+  text-align: left;
+  padding: .6rem .9rem;
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.chem-table td {
+  padding: .6rem .9rem;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(48,54,61,.5);
+  vertical-align: top;
+}
+.chem-table td:first-child { color: var(--text); font-weight: 500; font-family: 'DM Mono', monospace; font-size: .85rem; }
+.chem-table tr:hover td { background: rgba(255,255,255,.02); }
+
+/* reaction highlight */
+.rxn { font-family: 'DM Mono', monospace; font-size: .85rem; color: var(--accent3); }
+
+/* tag pill */
+.tag {
+  display: inline-block;
+  background: rgba(88,166,255,0.1);
+  border: 1px solid rgba(88,166,255,0.2);
+  color: var(--accent);
+  font-size: .7rem;
+  padding: .1rem .5rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  margin-right: .3rem;
+}
+.tag.green  { background: rgba(63,185,80,0.1);  border-color: rgba(63,185,80,0.2);  color: var(--accent2); }
+.tag.purple { background: rgba(188,140,255,0.1);border-color: rgba(188,140,255,0.2);color: var(--accent5); }
+.tag.yellow { background: rgba(210,153,34,0.1); border-color: rgba(210,153,34,0.2); color: var(--accent3); }
+.tag.red    { background: rgba(255,123,114,0.1);border-color: rgba(255,123,114,0.2);color: var(--red); }
+
+/* footnote hint */
+.hint {
+  display: flex;
+  gap: .5rem;
+  background: rgba(88,166,255,0.06);
+  border: 1px solid rgba(88,166,255,0.15);
+  border-radius: .5rem;
+  padding: .75rem 1rem;
+  font-size: .83rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+.hint .icon { font-size: 1rem; flex-shrink:0; }
+
+/* ─── FOOTER ────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--muted);
+  font-size: .8rem;
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="topnav" id="topnav">
+  <div class="topnav-logo">⚗️ Kemi 2</div>
+  <div class="topnav-links">
+    <a href="#jämvikt">Jämvikt</a>
+    <a href="#syror">Syror & Baser</a>
+    <a href="#organisk">Organisk</a>
+    <a href="#biomolekyler">Biomolekyler</a>
+    <a href="#begrepp">Begrepp</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="molecule m1"></div>
+  <div class="molecule m2"></div>
+  <div class="molecule m3"></div>
+  <div class="molecule m4"></div>
+  <div style="position:relative; z-index:2;">
+    <div class="hero-tag">Kursrepetition · VT 2026</div>
+    <h1>Kemi 2</h1>
+    <p class="hero-sub">Din kompletta studieportal för kursen. Täcker reaktionshastighet, jämvikt, syra-bas, organisk kemi och biomolekyler.</p>
+    <nav class="hero-nav">
+      <a href="#reaktionshastighet"><span class="dot" style="background:var(--accent2)"></span><span>Reaktionshastighet</span></a>
+      <a href="#jämvikt"><span class="dot" style="background:var(--accent)"></span><span>Jämvikt</span></a>
+      <a href="#syror"><span class="dot" style="background:var(--accent3)"></span><span>Syror & Baser</span></a>
+      <a href="#organisk"><span class="dot" style="background:var(--accent5)"></span><span>Organisk Kemi</span></a>
+      <a href="#biomolekyler"><span class="dot" style="background:var(--red)"></span><span>Biomolekyler</span></a>
+      <a href="#quiz"><span class="dot" style="background:var(--accent4)"></span><span>Quiz</span></a>
+    </nav>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- REAKTIONSHASTIGHET                              -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="section" id="reaktionshastighet">
+  <div class="section-title">⚡ <span>Reaktionshastighet</span></div>
+  <p class="section-desc">Hur snabbt sker kemiska reaktioner – och vad påverkar hastigheten?</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(63,185,80,0.15);">🎯</div>
+        <h3>Kollisionsteori</h3>
+      </div>
+      <div class="card-body">
+        Reaktioner sker när <strong>partiklar kolliderar</strong> med tillräcklig energi och korrekt orientering.
+        Inte alla kollisioner leder till reaktion – molekylernas rörelseenergi måste överstiga
+        <strong>aktiveringsenergin</strong> för att ett aktiverat komplex ska bildas.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(88,166,255,0.15);">🌡️</div>
+        <h3>Fem faktorer</h3>
+      </div>
+      <div class="card-body">
+        <strong>1. Ämnenas natur</strong> – reaktivitet, t.ex. stark/svag syra<br>
+        <strong>2. Temperatur</strong> – fler och energirikare kollisioner<br>
+        <strong>3. Koncentration</strong> – fler partiklar per volym<br>
+        <strong>4. Katalysator</strong> – sänker aktiveringsenergin<br>
+        <strong>5. Kontaktyta</strong> – mer yta → fler kollisioner
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(210,153,34,0.15);">📐</div>
+        <h3>Hastighetslagen</h3>
+      </div>
+      <div class="card-body">
+        Reaktionshastigheten är proportionell mot reaktanternas koncentrationer:
+        <div class="formula-box">v = k · [A] · [B]<br><span class="comment">k = hastighetskonstant</span></div>
+        Om [A] fördubblas → v fördubblas. Om båda fördubblas → v = 4 × ursprunglig.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(188,140,255,0.15);">⚗️</div>
+        <h3>Katalysator</h3>
+      </div>
+      <div class="card-body">
+        En katalysator <strong>sänker aktiveringsenergin</strong> genom en ny reaktionsväg. Den förbrukas ej.
+        En <strong>inhibitor</strong> höjer aktiveringsenergin och saktar ner reaktionen.
+        Exempel: H₂O₂ → H₂O + O₂ katalyseras av KI.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(247,129,102,0.15);">🔥</div>
+        <h3>Exoterm vs Endoterm</h3>
+      </div>
+      <div class="card-body">
+        <strong>Exoterm</strong>: reaktionen avger energi, ΔH &lt; 0. Produkternas energinivå lägre.<br><br>
+        <strong>Endoterm</strong>: reaktionen tar upp energi, ΔH &gt; 0. Produkternas energinivå högre.<br><br>
+        Aktiveringsenergi krävs i båda fallen för att starta reaktionen.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(88,166,255,0.15);">📊</div>
+        <h3>Energidiagram</h3>
+      </div>
+      <div class="card-body">
+        I ett energidiagram visas:<br>
+        • Reaktanters energinivå (startpunkt)<br>
+        • <strong>Aktiverat komplex</strong> (toppen = aktiveringsenergi)<br>
+        • Produkters energinivå<br>
+        • Katalysator sänker toppen men ändrar ej start/slut.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- KEMISK JÄMVIKT                                  -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="section" id="jämvikt">
+  <div class="section-title">⚖️ <span>Kemisk Jämvikt</span></div>
+  <p class="section-desc">Reversibla reaktioner, Le Chatelier och jämviktskonstanten K.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'jämvikt-tab','grunder')">Grunder</button>
+    <button class="tab-btn" onclick="switchTab(this,'jämvikt-tab','konstanten')">Jämviktskonstanten K</button>
+    <button class="tab-btn" onclick="switchTab(this,'jämvikt-tab','lechatelier')">Le Chatelier</button>
+    <button class="tab-btn" onclick="switchTab(this,'jämvikt-tab','redox')">Redox & Oxidationstal</button>
+  </div>
+
+  <div id="jämvikt-tab-grunder" class="tab-content active">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">🔄</div><h3>Dynamisk jämvikt</h3></div>
+        <div class="card-body">
+          I en reversibel reaktion <span class="rxn">A + B ⇄ C + D</span> bildas och förbrukas produkterna i
+          <strong>samma hastighet</strong>. Koncentrationerna förändras ej, men reaktionen pågår hela tiden.
+          <div class="hint"><span class="icon">💡</span> Jämvikt ≠ lika koncentrationer. Det är hastigheterna som är lika, inte mängderna.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(63,185,80,0.15);">📈</div><h3>Q – Reaktionskvoten</h3></div>
+        <div class="card-body">
+          Q beräknas precis som K men <em>innan</em> systemet nått jämvikt.
+          <div class="formula-box">Q &lt; K → Reaktion åt höger<br>Q &gt; K → Reaktion åt vänster<br>Q = K → Jämvikt!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="jämvikt-tab-konstanten" class="tab-content">
+    <div class="formula-box" style="font-size:1rem; margin-bottom:1.5rem;">
+      A + B ⇄ C + D<br><br>
+      K = [C]·[D] / [A]·[B]<br><br>
+      <span class="comment">Generellt: K = [produkter]^koeff / [reaktanter]^koeff</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(210,153,34,0.15);">🔢</div><h3>Egenskaper hos K</h3></div>
+        <div class="card-body">
+          • Beror <strong>enbart på temperatur</strong><br>
+          • Oberoende av startkoncentrationer<br>
+          • Oberoende av katalysator<br>
+          • K &gt; 1 → produkterna dominerar<br>
+          • K &lt; 1 → reaktanterna dominerar
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">🧮</div><h3>Beräkna K – exempel</h3></div>
+        <div class="card-body">
+          <span class="rxn">O₂ + 2SO₂ ⇄ 2SO₃</span><br>
+          i 0,40 dm³: 0,12 mol SO₃, 0,040 mol SO₂, 0,060 mol O₂
+          <div class="formula-box">
+            [SO₃]=0,30 M, [SO₂]=0,10 M, [O₂]=0,15 M<br>
+            K = (0,30)² / ((0,10)² · 0,15) = 60 M⁻¹
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="jämvikt-tab-lechatelier" class="tab-content">
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent5); border-radius:.5rem; padding:1.1rem 1.5rem; margin-bottom:1.5rem;">
+      <strong style="color:var(--accent5);">Le Chateliers princip:</strong>
+      <span style="color:var(--muted); font-size:.9rem;"> Vid förändringar i ett system i jämvikt sker en nettoreaktion som motverkar förändringen.</span>
+    </div>
+    <table class="chem-table">
+      <thead><tr><th>Förändring</th><th>Effekt</th><th>Kommentar</th></tr></thead>
+      <tbody>
+        <tr><td>↑ [reaktant]</td><td>Jämvikt → höger</td><td>Mer produkt bildas</td></tr>
+        <tr><td>↑ [produkt]</td><td>Jämvikt → vänster</td><td>Mer reaktant bildas</td></tr>
+        <tr><td>↑ Tryck (minska volym)</td><td>Mot sidan med färre mol gas</td><td>Gäller gasreaktioner</td></tr>
+        <tr><td>↑ Temp (exoterm rxn)</td><td>Jämvikt → vänster, K minskar</td><td>ΔH &lt; 0</td></tr>
+        <tr><td>↑ Temp (endoterm rxn)</td><td>Jämvikt → höger, K ökar</td><td>ΔH &gt; 0</td></tr>
+        <tr><td>Katalysator</td><td>Ingen förändring i läge</td><td>Bara hastigheten ökar</td></tr>
+      </tbody>
+    </table>
+    <div class="hint" style="margin-top:1rem;"><span class="icon">🏭</span> Haber-processen: N₂ + 3H₂ ⇄ 2NH₃ (exoterm). Högt tryck och låg temperatur gynnar NH₃, men lägre temp = långsammare → kompromiss ~400°C + katalysator.</div>
+  </div>
+
+  <div id="jämvikt-tab-redox" class="tab-content">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(255,123,114,0.15);">🔋</div><h3>Oxidationstal – regler</h3></div>
+        <div class="card-body">
+          • Grundämne: oxidationstal = <strong>0</strong><br>
+          • Enkel jon: = jonens laddning<br>
+          • O är normalt <strong>−2</strong> (utom i peroxider: −1)<br>
+          • H är normalt <strong>+1</strong> (utom i metallhydrider: −1)<br>
+          • F är alltid <strong>−1</strong><br>
+          • Summan i neutral molekyl = 0<br>
+          • Summan i polykär jon = jonens laddning
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">⚗️</div><h3>Halvcellsmetoden</h3></div>
+        <div class="card-body">
+          <strong>1.</strong> Skriv oxidations- och reduktionshalvreaktioner separat<br>
+          <strong>2.</strong> Balansera atomer (H₂O för O, H⁺ för H)<br>
+          <strong>3.</strong> Balansera laddning med e⁻<br>
+          <strong>4.</strong> Multiplicera halvreaktionerna så att e⁻ tar ut varandra<br>
+          <strong>5.</strong> Addera och förenkla
+          <div class="hint" style="margin-top:.75rem;"><span class="icon">💡</span> I basisk lösning: lägg till OH⁻ på båda sidor istället för H⁺.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SYROR & BASER                                   -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="section" id="syror">
+  <div class="section-title">🧪 <span>Syror & Baser</span></div>
+  <p class="section-desc">Protolysjämvikter, Ka/Kb, pH-beräkningar och titrering.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'syror-tab','protolys')">Protolys & Ka/Kb</button>
+    <button class="tab-btn" onclick="switchTab(this,'syrors-tab2','ph')">pH-beräkningar</button>
+    <button class="tab-btn" onclick="switchTab(this,'syrors-tab3','titrering')">Titrering</button>
+    <button class="tab-btn" onclick="switchTab(this,'syrors-tab4','joner')">Joners protolys</button>
+  </div>
+
+  <div id="syror-tab-protolys" class="tab-content active">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(210,153,34,0.15);">🔬</div><h3>Syra-bas (Brønsted-Lowry)</h3></div>
+        <div class="card-body">
+          <strong>Syra</strong>: protondonator (avger H⁺)<br>
+          <strong>Bas</strong>: protonacceptor (tar emot H⁺)<br><br>
+          Svag syra: <span class="rxn">HA + H₂O ⇄ A⁻ + H₃O⁺</span><br>
+          Svag bas: <span class="rxn">B + H₂O ⇄ HB⁺ + OH⁻</span><br><br>
+          <strong>Korresponderande par</strong>: HA / A⁻ (syra / konjugatbas)
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">📏</div><h3>Ka och Kb</h3></div>
+        <div class="card-body">
+          <div class="formula-box">Ka = [H⁺][A⁻] / [HA]<br>Kb = [HB⁺][OH⁻] / [B]<br><br>pKa = −log Ka<br>pKb = −log Kb<br><br>pKa + pKb = 14,0  (vid 25°C)</div>
+          Stor Ka → stark syra. Liten pKa → stark syra.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(63,185,80,0.15);">💧</div><h3>Vattnets autoprotolys</h3></div>
+        <div class="card-body">
+          <span class="rxn">H₂O + H₂O ⇄ H₃O⁺ + OH⁻</span>
+          <div class="formula-box">Kw = [H⁺][OH⁻] = 1,0 × 10⁻¹⁴ (25°C)<br>pH + pOH = 14,0</div>
+          Neutral lösning: [H⁺] = [OH⁻] = 10⁻⁷ → pH = 7
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(188,140,255,0.15);">⚡</div><h3>Stark vs Svag syra</h3></div>
+        <div class="card-body">
+          <strong>Stark syra</strong>: fullständig protolys (HCl, HNO₃, H₂SO₄, HClO₄)<br>
+          <strong>Svag syra</strong>: partiell protolys (CH₃COOH, H₂CO₃, HF)<br><br>
+          Vid pH = pKa: [HA] = [A⁻] (50% protolyserat)<br>
+          pH &lt; pKa: HA dominerar<br>
+          pH &gt; pKa: A⁻ dominerar
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="syrors-tab2-ph" class="tab-content">
+    <div class="cards">
+      <div class="card" style="grid-column: span 2;">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">🧮</div><h3>Beräkna Ka från pH – exempeluppgift</h3></div>
+        <div class="card-body">
+          <em>0,100 M ättiksyra (HAc) har pH = 2,87. Beräkna Ka.</em>
+          <div class="formula-box">
+[H⁺] = 10⁻²·⁸⁷ = 1,35 × 10⁻³ mol/dm³<br><br>
+     HAc  ⇌  H⁺  +  Ac⁻<br>
+Före:  0,100   0      0<br>
+Δ:    −0,00135 +0,00135 +0,00135<br>
+Jämv: 0,0987  0,00135  0,00135<br><br>
+Ka = (0,00135)² / 0,0987 = 1,85 × 10⁻⁵ mol/dm³
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(63,185,80,0.15);">📋</div><h3>pH-formler</h3></div>
+        <div class="card-body">
+          <div class="formula-box">
+pH = −log[H⁺]<br>
+pOH = −log[OH⁻]<br>
+[H⁺] = 10⁻ᵖᴴ<br><br>
+Stark syra: pH = −log c<br>
+Svag syra: [H⁺] = √(Ka · c)<br>
+Stark bas: pOH = −log c → pH = 14 − pOH
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="syrors-tab3-titrering" class="tab-content">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(247,129,102,0.15);">📈</div><h3>Titrerkurvor</h3></div>
+        <div class="card-body">
+          <strong>Stark syra + stark bas:</strong> Ep = 7,0<br>
+          <strong>Svag syra + stark bas:</strong> Ep &gt; 7,0 (konjugatbasen är basisk)<br>
+          <strong>Svag bas + stark syra:</strong> Ep &lt; 7,0<br><br>
+          <strong>Halvtitrerpunkten</strong>: pH = pKa (hälften av syran är neutraliserad, [HA]=[A⁻])
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(210,153,34,0.15);">🎯</div><h3>Indikatorer & ekvivalenspunkt</h3></div>
+        <div class="card-body">
+          En <strong>indikator</strong> är en svag syra vars färg ändras vid protolysen.<br>
+          <strong>Omslagsintervall</strong>: pH ≈ pKa(ind) ± 1<br><br>
+          Välj indikator vars omslagsintervall <em>inkluderar</em> ekvivalenspunkten:<br>
+          • Fenolftalein: 8,3–10,0 (svag syra + stark bas)<br>
+          • Metylorange: 3,1–4,4 (stark syra + stark bas / svag bas)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="syrors-tab4-joner" class="tab-content">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(188,140,255,0.15);">⚡</div><h3>Joners protolys</h3></div>
+        <div class="card-body">
+          Salter kan ge sura eller basiska lösningar beroende på ingående joner:<br><br>
+          <strong>Amfolyter</strong> – kan vara syra eller bas (t.ex. HCO₃⁻)<br>
+          Jämför pKa och pKb för att avgöra:<br>
+          • pKb &lt; pKa → basisk reaktion<br>
+          • pKa &lt; pKb → sur reaktion
+          <div class="formula-box">
+NaHCO₃: pKa(HCO₃⁻) = 10,32, pKb(HCO₃⁻) = 7,65<br>
+pKb &lt; pKa → lösningen blir basisk!
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(63,185,80,0.15);">📊</div><h3>Exempel på jonreaktioner</h3></div>
+        <div class="card-body">
+          <table class="chem-table">
+            <thead><tr><th>Salt</th><th>Reaktion</th><th>pH</th></tr></thead>
+            <tbody>
+              <tr><td>NaCl</td><td>Na⁺ och Cl⁻ reagerar ej</td><td>= 7</td></tr>
+              <tr><td>NH₄Cl</td><td>NH₄⁺ → H⁺ + NH₃</td><td>&lt; 7</td></tr>
+              <tr><td>Na₂CO₃</td><td>CO₃²⁻ + H₂O → HCO₃⁻ + OH⁻</td><td>&gt; 7</td></tr>
+              <tr><td>NaHCO₃</td><td>Amfolyt, bas dominerar</td><td>&gt; 7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- ORGANISK KEMI                                   -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="section" id="organisk">
+  <div class="section-title">🧬 <span>Organisk Kemi</span></div>
+  <p class="section-desc">Funktionella grupper, namngivning, isomeri och reaktionsmekanismer.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'org-tab','klasser')">Ämnesklass</button>
+    <button class="tab-btn" onclick="switchTab(this,'org-tab','isomeri')">Isomeri</button>
+    <button class="tab-btn" onclick="switchTab(this,'org-tab','mekanismer')">Reaktionsmekanismer</button>
+  </div>
+
+  <div id="org-tab-klasser" class="tab-content active">
+    <table class="chem-table">
+      <thead>
+        <tr><th>Klass</th><th>Funktionell grupp</th><th>Suffix</th><th>Bildas av / Egenskaper</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Alkan</td><td>Inga (enkelbindningar)</td><td>-an</td><td>CₙH₂ₙ₊₂. Mättade, stabila, låg reaktivitet.</td></tr>
+        <tr><td>Alken</td><td>C=C dubbelbindning</td><td>-en</td><td>CₙH₂ₙ. Kan adderas. Avfärgar bromvatten.</td></tr>
+        <tr><td>Alkyn</td><td>C≡C trippelbindning</td><td>-yn</td><td>CₙH₂ₙ₋₂. Omättat, additionsreaktioner.</td></tr>
+        <tr><td>Alkohol</td><td>–OH (hydroxyl)</td><td>-ol</td><td>Polär, löslig i vatten. Ox. → aldehyd/keton/karboxylsyra.</td></tr>
+        <tr><td>Aldehyd</td><td>–CHO (karbonyl i ände)</td><td>-al</td><td>Ox. av primär alkohol. Kan oxideras vidare → karboxylsyra.</td></tr>
+        <tr><td>Keton</td><td>C=O (karbonyl i mitten)</td><td>-on</td><td>Ox. av sekundär alkohol. Kan ej oxideras enkelt vidare.</td></tr>
+        <tr><td>Karboxylsyra</td><td>–COOH (karboxyl)</td><td>-syra</td><td>Svag syra, protolyseras. Fettsyror = långa karboxylsyror.</td></tr>
+        <tr><td>Ester</td><td>–COO–</td><td>-yl…at</td><td>Alkohol + karboxylsyra (kondensation). Fetter = triglycerider.</td></tr>
+        <tr><td>Amin</td><td>–NH₂</td><td>-amin</td><td>Svag bas. Peptidbindningar med karboxylsyror.</td></tr>
+        <tr><td>Bensen</td><td>Aromatisk ring</td><td>bens-</td><td>6 kolatomer, delokaliserade elektroner. Stabilt.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="hint" style="margin-top:1.5rem;"><span class="icon">📝</span>
+      <div><strong>Namngivning:</strong> prefix (substituenter) + stam (längsta kolkedja med vig. funktionell grupp) + suffix (funktionell grupp). Ex: <em>2-metylpentan-1-ol</em> = pentan med OH på C1 och metyl på C2.</div>
+    </div>
+  </div>
+
+  <div id="org-tab-isomeri" class="tab-content">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">🔀</div><h3>Strukturisomeri</h3></div>
+        <div class="card-body">
+          Samma molekylformel, olika strukturformel.<br><br>
+          <strong>Kedjeisomeri</strong> – olika förgreningar av kolkedjan<br>
+          <strong>Ställningsisomeri</strong> – substituent på annan position<br>
+          <strong>Funktionsisomeri</strong> – olika funktionell grupp
+          <div class="formula-box">C₄H₁₀: butan (rak) och 2-metylpropan (grenad)</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(188,140,255,0.15);">🪞</div><h3>Stereoisomeri</h3></div>
+        <div class="card-body">
+          Samma bindningar men olika rumslig orientering.<br><br>
+          <strong>Cis/trans-isomeri</strong>: kring C=C-bindning (cis = samma sida, trans = olika sidor)<br><br>
+          <strong>Spegelbildsisomeri (optisk isomeri)</strong>: Kiralt center (4 olika substituenter). Enzymer kan skilja isomerer åt!
+          <div class="hint" style="margin-top:.6rem;"><span class="icon">⚠️</span> Neurosedyn (thalidomid) – en isomer läkemedelsmolekyl, den andra teratogen.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="org-tab-mekanismer" class="tab-content">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(63,185,80,0.15);">➕</div><h3>Addition (till alken)</h3></div>
+        <div class="card-body">
+          <span class="rxn">R–CH=CH₂  +  HX  →  R–CHX–CH₃</span><br><br>
+          <strong>Markovnikovs regel</strong>: H adderar till det kolet med <em>fler</em> väteatomer (det ger stabilast karbokatjon som intermediär).
+          <div class="formula-box">
+CH₂=CH–CH₃ + HBr →<br>
+→ CH₃–CHBr–CH₃ (Markovnikov, huvudprodukt)
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">🔁</div><h3>Substitution SN1 / SN2</h3></div>
+        <div class="card-body">
+          <strong>SN1</strong> (unimolekylär):<br>
+          1. Leaving group lämnar → karbokatjon<br>
+          2. Nukleofil attackerar<br>
+          Gynnas av: tertiärt substrat, polart lösningsmedel<br><br>
+          <strong>SN2</strong> (bimolekylär):<br>
+          Nukleofil attackerar bakifrån samtidigt som leaving group lämnar (invertering)<br>
+          Gynnas av: primärt substrat, stark nukleofil
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(210,153,34,0.15);">⬆️</div><h3>Elimination</h3></div>
+        <div class="card-body">
+          Konkurrerar med substitution. H och leaving group avgår → alkendubbbelbindning bildas.
+          <div class="formula-box">R–CH₂–CH₂–X + bas → R–CH=CH₂ + HX</div>
+          Gynnas av: stark bas, högre temperatur.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(247,129,102,0.15);">💧</div><h3>Kondensation & Hydrolys</h3></div>
+        <div class="card-body">
+          <strong>Kondensation</strong>: två molekyler förenas, vatten avgår.<br>
+          → Esterbildning, peptidbindning, glykosidbindning<br><br>
+          <strong>Hydrolys</strong>: vatten spjälkar en bindning (omvänd kondensation).<br>
+          → Nedbrytning av estrar, proteiner, polysackarider
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- BIOMOLEKYLER                                    -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="section" id="biomolekyler">
+  <div class="section-title">🧫 <span>Biomolekyler</span></div>
+  <p class="section-desc">Kolhydrater, lipider, proteiner och enzymer – livets byggstenar.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'bio-tab','kolhydrater')">Kolhydrater</button>
+    <button class="tab-btn" onclick="switchTab(this,'bio-tab','lipider')">Lipider</button>
+    <button class="tab-btn" onclick="switchTab(this,'bio-tab','proteiner')">Proteiner</button>
+    <button class="tab-btn" onclick="switchTab(this,'bio-tab','enzymer')">Enzymer</button>
+  </div>
+
+  <div id="bio-tab-kolhydrater" class="tab-content active">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(63,185,80,0.15);">🍬</div><h3>Mono-, di- och polysackarider</h3></div>
+        <div class="card-body">
+          <strong>Monosackarider</strong>: glukos, fruktos, galaktos (3–7 C-atomer)<br>
+          <strong>Disackarider</strong>: sackaros (glukos+fruktos), laktos (glukos+galaktos), maltos (glukos+glukos)<br>
+          <strong>Polysackarider</strong>: stärkelse, cellulosa, glykogen (hundratals/tusentals glukos)<br><br>
+          Bindningen mellan monosackarider = <strong>glykosidbindning</strong> (bildas via kondensation).
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">🌿</div><h3>Stärkelse vs Cellulosa</h3></div>
+        <div class="card-body">
+          Båda byggs av glukosrester men med <em>olika</em> glykosidbindningar:<br><br>
+          <strong>Stärkelse</strong> (amylos + amylopektin): spiral/grenad, spjälkas av amylas. Energilager i växter.<br><br>
+          <strong>Cellulosa</strong>: rak kedja, vätebindningar → fibrer. Vi saknar enzymet cellulas.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(210,153,34,0.15);">⚡</div><h3>Snabba vs Långsamma kolhydrater</h3></div>
+        <div class="card-body">
+          Hög amylopektin (grenad) = snabb spjälkning = högt GI<br>
+          Hög amylos (rak) = långsammare spjälkning = lågt GI<br><br>
+          <strong>Glykemiskt index (GI):</strong>
+          <table class="chem-table" style="margin-top:.5rem;">
+            <thead><tr><th>Livsmedel</th><th>GI</th></tr></thead>
+            <tbody>
+              <tr><td>Gelégodis</td><td>114</td></tr>
+              <tr><td>Russin</td><td>91</td></tr>
+              <tr><td>Popcorn</td><td>79</td></tr>
+              <tr><td>Potatis chips</td><td>77</td></tr>
+              <tr><td>Äpple</td><td>52</td></tr>
+              <tr><td>Jordnötter</td><td>21</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bio-tab-lipider" class="tab-content">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(247,129,102,0.15);">🧈</div><h3>Fetter (triglycerider)</h3></div>
+        <div class="card-body">
+          Estrar av glycerol + 3 fettsyror. Hydrofoba (opolära).<br><br>
+          <strong>Mättad fettsyra</strong>: inga dubbelbindningar, rak kedja, fast vid rumstemperatur. Ökar LDL.<br>
+          <strong>Enkelomättad</strong>: en dubbelbindning. Ex. oljesyra.<br>
+          <strong>Fleromättad</strong>: flera dubbelbindningar. Ökar HDL ("gott kolesterol").<br><br>
+          <strong>Test</strong>: omättade fetter avfärgar bromvatten!
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">🔬</div><h3>Fosfolipider</h3></div>
+        <div class="card-body">
+          Glycerol + 2 fettsyror + fosfatgrupp.<br>
+          <strong>Amfifil</strong>: hydrofilt fosfathuvud + hydrofoba fettsyraändar.<br><br>
+          Bildar <strong>dubbelmembran</strong> i celler – lipidlagret med fosfolipidhuvudena utåt mot vatten och svansar inåt.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(63,185,80,0.15);">⭕</div><h3>Steroider</h3></div>
+        <div class="card-body">
+          Fyra kolringar fused samman. Opolära.<br>
+          Räknas som lipider p.g.a. sin opolaritet.<br><br>
+          <strong>Exempel</strong>: kolesterol (cellmembraner), östrogen, testosteron, kortisol (hormoner), D-vitamin.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bio-tab-proteiner" class="tab-content">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(188,140,255,0.15);">🔗</div><h3>Aminosyror & Peptidbindning</h3></div>
+        <div class="card-body">
+          20 standard-aminosyror. Varje har en unik sidokedja (R-grupp).<br><br>
+          Peptidbindning: –NH₂ + –COOH → –CO–NH– + H₂O (kondensation)<br><br>
+          &gt;10 aminosyror = polypeptid. &gt;50 = protein.
+          <div class="formula-box">H₂N–CHR–COOH + H₂N–CHR'–COOH<br>→ H₂N–CHR–CO–NH–CHR'–COOH + H₂O</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">🏗️</div><h3>Fyra strukturnivåer</h3></div>
+        <div class="card-body">
+          <strong>Primär</strong>: Aminosyrasekvensen (kovalenta peptidbindningar)<br>
+          <strong>Sekundär</strong>: α-helix (vätebindningar längs kedjan) eller β-flak (vätebindningar mellan kedjor)<br>
+          <strong>Tertiär</strong>: Proteinets 3D-form (van der Waals, H-bindningar, disulfidbryggor S–S)<br>
+          <strong>Kvartär</strong>: Flera polypeptidkedjor samlade (ex. hemoglobin = 4 kedjor)
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(255,123,114,0.15);">♨️</div><h3>Denaturering</h3></div>
+        <div class="card-body">
+          Svaga bindningar (van der Waals, H-bindningar, hydrofob effekt) stabiliserar proteinets form.<br><br>
+          Bryts vid: <strong>pH-ändring</strong>, <strong>uppvärmning</strong>, organiska lösningsmedel, tungmetaller, detergenter.<br><br>
+          Proteinets form → funktion förstörs.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(63,185,80,0.15);">🎯</div><h3>Proteinfunktioner</h3></div>
+        <div class="card-body">
+          • <strong>Enzymer</strong> – katalys<br>
+          • <strong>Hormoner</strong> – signalering (insulin, glukagon)<br>
+          • <strong>Antikroppar</strong> – immunförsvar<br>
+          • <strong>Transport</strong> – hemoglobin (O₂), albumin<br>
+          • <strong>Strukturella</strong> – kollagen, keratin, myosin<br>
+          • <strong>Receptorer</strong> – signaltransduktion
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bio-tab-enzymer" class="tab-content">
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(63,185,80,0.15);">⚡</div><h3>Enzymkatalys</h3></div>
+        <div class="card-body">
+          Enzymer är biologiska katalysatorer (proteiner). De sänker aktiveringsenergin.<br><br>
+          <div class="formula-box">E + S ⇄ ES → E + P<br><span class="comment">E=enzym, S=substrat, ES=komplex, P=produkt</span></div>
+          Substratet binder till enzymets <strong>aktiva yta</strong> via svaga bindningar.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(88,166,255,0.15);">🔑</div><h3>Lås-nyckel & Induced fit</h3></div>
+        <div class="card-body">
+          <strong>Lås-nyckel-modellen</strong>: Enzymet har en aktiv yta som exakt passar substratet.<br><br>
+          <strong>Induced fit</strong>: Den aktiva ytan anpassar sig lite när substratet binder → bättre bindning.
+          <div class="hint"><span class="icon">💡</span> Enzymer är specifika – var och en katalyserar oftast bara en reaktion.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(255,123,114,0.15);">🚫</div><h3>Inhibitorer</h3></div>
+        <div class="card-body">
+          <strong>Kompetitiv inhibitor</strong>: liknar substratet, konkurrerar om aktiva ytan.<br>
+          → Öka [S] kan övervinna hämningen.<br><br>
+          <strong>Icke-kompetitiv inhibitor</strong>: binder på annan plats (allosterisk), ändrar aktiva ytans form.<br>
+          → Ökning av [S] hjälper ej.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:rgba(210,153,34,0.15);">🤝</div><h3>Kofaktorer & Prostetisk grupp</h3></div>
+        <div class="card-body">
+          <strong>Kofaktor</strong>: hjälper enzymet, kan vara metaller (Zn²⁺, Fe²⁺) eller organiska molekyler.<br><br>
+          <strong>Koenzym</strong>: organisk kofaktor, löst bunden (t.ex. NAD⁺, vitaminer).<br><br>
+          <strong>Prostetisk grupp</strong>: fast kovalent bunden till enzymet. Ex: järnjonen (hem) i hemoglobin.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- BEGREPPSORDLISTA                                -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="section" id="begrepp">
+  <div class="section-title">📖 <span>Begreppsordlista</span></div>
+  <p class="section-desc">Sök bland alla viktiga begrepp från kursen.</p>
+
+  <input class="glossary-search" type="text" id="glossarySearch" placeholder="🔍  Sök begrepp, t.ex. 'Ka' eller 'alken'..." oninput="filterGlossary(this.value)">
+
+  <div class="glossary-grid" id="glossaryGrid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- QUIZ                                            -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="section" id="quiz">
+  <div class="section-title">🎯 <span>Kunskapsquiz</span></div>
+  <p class="section-desc">Testa dina kunskaper med 20 frågor från kursen.</p>
+
+  <div class="quiz-card" id="quizCard">
+    <div class="quiz-q" id="quizQ"></div>
+    <div class="quiz-options" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-nav">
+      <span class="quiz-count" id="quizCount"></span>
+      <div style="display:flex;gap:.5rem;">
+        <button class="btn secondary" id="quizRestart" onclick="initQuiz()" style="display:none;">Börja om 🔄</button>
+        <button class="btn" id="quizNext" onclick="nextQuestion()" disabled>Nästa →</button>
+      </div>
+    </div>
+    <div style="margin-top:1rem;">
+      <div style="height:4px; background:var(--surface2); border-radius:2px; overflow:hidden;">
+        <div id="quizProgress" style="height:100%; background:linear-gradient(90deg,var(--accent),var(--accent5)); border-radius:2px; transition:width .3s;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Kemi 2 · Studieportal VT 2026 &nbsp;·&nbsp; Baserad på kursmaterial och kursrepetition
+</footer>
+
+<script>
+// ─── SCROLL PROGRESS & TOPNAV ──────────────────
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  document.getElementById('progressBar').style.width = (scrolled * 100) + '%';
+  document.getElementById('topnav').classList.toggle('visible', window.scrollY > 300);
+});
+
+// ─── TABS ──────────────────────────────────────
+function switchTab(btn, group, id) {
+  btn.closest('.section').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const prefix = group + '-';
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach(el => {
+    el.classList.toggle('active', el.id === prefix + id);
+  });
+}
+
+// ─── ACCORDION ──────────────────────────────────
+document.querySelectorAll('.accordion-header').forEach(h => {
+  h.addEventListener('click', () => h.closest('.accordion').classList.toggle('open'));
+});
+
+// ─── GLOSSARY ───────────────────────────────────
+const GLOSSARY = [
+  {term:"Syra",def:"Protondonator (Brønsted-Lowry). Avger H⁺ till en bas."},
+  {term:"Bas",def:"Protonacceptor. Tar emot H⁺ från en syra."},
+  {term:"Syrabaspar",def:"Konjugerat par: en syra och dess korresponderande bas (HA / A⁻)."},
+  {term:"Korresponderande syra",def:"Den syra man får om en bas tar emot ett proton, HB⁺."},
+  {term:"Korresponderande bas",def:"Den bas man får om en syra avger ett proton, A⁻."},
+  {term:"Stark syra",def:"Fullständigt protolyseras i vatten (Ka >> 1). Ex: HCl, HNO₃, H₂SO₄."},
+  {term:"Svag syra",def:"Partiellt protolyserad. Ka < 1. Ex: CH₃COOH (pKa 4,75)."},
+  {term:"Stark bas",def:"Fullständigt dissocierar i vatten. Ex: NaOH, KOH."},
+  {term:"Svag bas",def:"Partiell protolys. Kb < 1. Ex: NH₃."},
+  {term:"Protolys",def:"Överföring av proton (H⁺) från syra till bas."},
+  {term:"Neutralisation",def:"Syra och bas reagerar till salt och vatten. HA + BOH → BA + H₂O."},
+  {term:"Titrering",def:"Kvantitativ analysmetod där man tillsätter en känd lösning tills ekvivalenspunkten nås."},
+  {term:"Ekvivalenspunkt",def:"Punkten vid titrering då exakt lika många mol syra och bas har reagerat."},
+  {term:"pH-indikator",def:"Svag syra/bas vars konjugerade former har olika färg. Signalerar pH-förändringar."},
+  {term:"Omslagsintervall",def:"pH-intervallet inom vilket en indikator byter färg (≈ pKa ± 1)."},
+  {term:"Titrerkurva",def:"Graf som visar pH som funktion av tillsatt titrerlösning."},
+  {term:"Halvtitrerpunkt",def:"Punkten när hälften av syran har neutraliserats. Vid denna punkt: pH = pKa."},
+  {term:"Ka",def:"Syrakonstanten. Ka = [H⁺][A⁻] / [HA]. Stor Ka = stark syra."},
+  {term:"Kb",def:"Baskonstanten. Kb = [HB⁺][OH⁻] / [B]. Stor Kb = stark bas."},
+  {term:"Kw",def:"Vattnets jonstyrkeprodukt. Kw = [H⁺][OH⁻] = 1,0×10⁻¹⁴ vid 25°C."},
+  {term:"pKa",def:"pKa = −log Ka. Litet pKa = stark syra."},
+  {term:"pKb",def:"pKb = −log Kb. Litet pKb = stark bas. pKa + pKb = 14,0."},
+  {term:"pH",def:"pH = −log[H⁺]. Mått på surhet. pH 7 = neutralt (25°C)."},
+  {term:"pOH",def:"pOH = −log[OH⁻]. pH + pOH = 14,0 vid 25°C."},
+  {term:"Joners protolys",def:"Joner i lösning kan reagera som syror eller baser och ändra pH."},
+  {term:"Jämvikt",def:"Tillstånd där fram- och bakåtreaktionens hastigheter är lika. Koncentrationerna konstanta."},
+  {term:"Jämviktskonstant K",def:"K = [produkter]^koeff / [reaktanter]^koeff. Beroende av T, ej av katalysator."},
+  {term:"Koncentrationskvot Q",def:"Beräknas som K men utanför jämvikt. Q<K → höger, Q>K → vänster."},
+  {term:"Jämviktsförskjutning",def:"Förändring av jämviktsläget vid störning. Beskrivs av Le Chateliers princip."},
+  {term:"Le Chateliers princip",def:"Störning i jämvikt leder till nettoreaktion som motverkar störningen."},
+  {term:"Exoterm",def:"Reaktion som avger energi till omgivningen. ΔH < 0."},
+  {term:"Endoterm",def:"Reaktion som tar upp energi från omgivningen. ΔH > 0."},
+  {term:"Katalysator",def:"Sänker aktiveringsenergin och påskyndar reaktionen utan att förbrukas."},
+  {term:"Reaktionshastighet",def:"Hur snabbt reaktanter förbrukas eller produkter bildas per tidsenhet."},
+  {term:"Redoxreaktion",def:"Reaktion med elektronöverföring. Oxidation (e⁻ avges) + Reduktion (e⁻ tas emot)."},
+  {term:"Oxidationstal",def:"Formell laddning på en atom utifrån regler om elektronbindning."},
+  {term:"Halvcellsmetoden",def:"Metod att balansera redoxreaktioner genom att dela upp i halv­reaktioner."},
+  {term:"Organisk förening",def:"Kolbaserad förening (utom CO₂, CO, karbonater m.fl. som räknas som oorganiska)."},
+  {term:"Isomerer",def:"Föreningar med samma molekylformel men olika strukturformel eller rumslig orientering."},
+  {term:"Cis/trans-isomeri",def:"Geometrisk stereoisomeri kring C=C-bindning. Cis = samma sida, trans = korsvis."},
+  {term:"Optisk isomeri",def:"Spegelbildsisomeri. Kiralt center med 4 olika substituenter. Enzymer kan skilja på dem."},
+  {term:"Van der Waals-bindning",def:"Svag intermolekylär bindning pga tillfälliga dipoler. Viktigare för större molekyler."},
+  {term:"Vätebindning",def:"Bindning mellan H kovalent bunden till N/O/F och ett annat N/O/F-atom. Starkare än van der Waals."},
+  {term:"Substitutionsreaktion",def:"En atom/grupp byts ut mot en annan. SN1 eller SN2."},
+  {term:"Eliminationsreaktion",def:"H och leaving group avgår och en dubbelbindning bildas."},
+  {term:"Additionsreaktion",def:"Atomer adderas till en dubbel- eller trippelbindning."},
+  {term:"Kondensationsreaktion",def:"Två molekyler förenas med avspjälkning av en liten molekyl (oftast H₂O)."},
+  {term:"Alkan",def:"Mättat kolväte med enkelbindningar. CₙH₂ₙ₊₂. Suffix: -an."},
+  {term:"Alken",def:"Kolväte med minst en dubbelbindning. CₙH₂ₙ. Suffix: -en."},
+  {term:"Alkyn",def:"Kolväte med minst en trippelbindning. Suffix: -yn."},
+  {term:"Alkohol",def:"Kolförening med –OH-grupp. Primär/sekundär/tertiär beroende på kolets substitution."},
+  {term:"Aldehyd",def:"Karbonylgrupp i ändposition (–CHO). Bildas vid oxidation av primär alkohol."},
+  {term:"Keton",def:"Karbonylgrupp i mitten av kolkedjan. Bildas vid oxidation av sekundär alkohol."},
+  {term:"Karboxylsyra",def:"Funktionell grupp –COOH. Svag syra som protolyseras."},
+  {term:"Ester",def:"–COO–. Bildas vid kondensation av alkohol + karboxylsyra."},
+  {term:"Hydrolys",def:"Bindning klyvs med hjälp av vatten. Omvändning av kondensation."},
+  {term:"Monosackarid",def:"Enkel socker. Glukos, fruktos, galaktos. 3–7 kolatomer."},
+  {term:"Disackarid",def:"Två monosackarider via glykosidbindning. Ex: sackaros, laktos, maltos."},
+  {term:"Glykosidbindning",def:"Bindningen mellan monosackarider i poly/disackarider. Bildas via kondensation."},
+  {term:"Lipid",def:"Fetter, fosfolipider och steroider. Opolära, hydrofoba molekyler."},
+  {term:"Fosfolipid",def:"Glycerol + 2 fettsyror + fosfat. Amfifil. Bygger upp cellmembran."},
+  {term:"Hydrofob effekt",def:"Opolära molekyler aggregerar i vatten för att minimera kontaktytan med vatten."},
+  {term:"Peptidbindning",def:"Kovalent bindning –CO–NH– mellan aminosyrors amino- och karboxylgrupp."},
+  {term:"Aminosyra",def:"Monomer med –NH₂, –COOH och en R-sidokedja. 20 standard i proteiner."},
+  {term:"Alfa-helix",def:"Spiralformad sekundärstruktur stabiliserad av vätebindningar längs polypeptidkedjan."},
+  {term:"Beta-struktur",def:"β-flak. Utsträckta kedjor med vätebindningar kedjorna emellan."},
+  {term:"Primärstruktur",def:"Aminosyrasekvensen i en polypeptid."},
+  {term:"Sekundärstruktur",def:"Lokal veckning av polypeptidkedjan: α-helix eller β-flak."},
+  {term:"Tertiärstruktur",def:"Proteinets totala 3D-form. Stabiliseras av svaga bindningar och disulfidbryggor."},
+  {term:"Kvartärstruktur",def:"Flera polypeptidkedjor i ett protein. Ex: hemoglobin (4 kedjor)."},
+  {term:"Enzym",def:"Biologisk katalysator (protein) som sänker aktiveringsenergin för en specifik reaktion."},
+  {term:"Substrat",def:"Den molekyl som binder till enzymets aktiva yta och omvandlas."},
+  {term:"Kompetitiv inhibitor",def:"Lik substratet, konkurrerar om aktiva ytan. Effekten kan motverkas av ökat [S]."},
+  {term:"Icke-kompetitiv inhibitor",def:"Binder på annan plats, ändrar aktiva ytans form. [S] hjälper ej."},
+  {term:"Prostetisk grupp",def:"Kofaktor kovalent bunden till enzymet. Ex: järnjonen (hem) i hemoglobin."},
+  {term:"Aktiveringsenergi",def:"Minsta energi som krävs för att en reaktion ska kunna ske."},
+  {term:"Bromvattentest",def:"Bromvatten avfärgas av omättade föreningar (alkener, alkyner, omättade fettsyror)."},
+  {term:"Disulfidbrygga",def:"S–S-bindning mellan cysteinrester. Stabiliserar proteinets tertiär-/kvartärstruktur."},
+  {term:"Jämviktsekvation",def:"Matematisk beskrivning av jämvikt: K = [produkter]^n / [reaktanter]^m."},
+  {term:"Nettoreaktion",def:"Den sammantagna förändringen i ett reaktionssystem (efter förenkling)."},
+];
+
+function renderGlossary(items) {
+  document.getElementById('glossaryGrid').innerHTML = items.map(g => `
+    <div class="glossary-item">
+      <div class="term">${g.term}</div>
+      <div class="def">${g.def}</div>
+    </div>
+  `).join('');
+}
+
+function filterGlossary(q) {
+  const lq = q.toLowerCase();
+  renderGlossary(GLOSSARY.filter(g =>
+    g.term.toLowerCase().includes(lq) || g.def.toLowerCase().includes(lq)
+  ));
+}
+
+renderGlossary(GLOSSARY);
+
+// ─── QUIZ ──────────────────────────────────────
+const QUESTIONS = [
+  {q:"Vad krävs för att en kemisk reaktion ska ske enligt kollisionsteorin?",opts:["Tillräcklig temperatur","Kollision med rätt orientering och tillräcklig energi","Närvaro av en katalysator","Att reaktanterna är i gasform"],ans:1,exp:"Kollisioner måste ske med rätt orientering OCH med energi minst lika stor som aktiveringsenergin."},
+  {q:"Vid halvtitrerpunkten för en svag syra gäller att:",opts:["pH = 7","pH = pKa","[H⁺] = [OH⁻]","pOH = pKa"],ans:1,exp:"Vid halvtitrerpunkten är hälften av syran neutraliserad, dvs [HA] = [A⁻], vilket ger pH = pKa."},
+  {q:"Vad händer med jämviktsläget för en exoterm reaktion om temperaturen höjs?",opts:["Jämvikten förskjuts åt höger, K ökar","Jämvikten förskjuts åt vänster, K minskar","Jämvikten förskjuts åt höger, K minskar","Inget händer"],ans:1,exp:"Exoterm: A + B → C + D + värme. Höjer man temp tillförs mer energi → motverkas → reaktion åt vänster → K minskar."},
+  {q:"Vilken av följande är en stark syra?",opts:["Ättiksyra (CH₃COOH)","Kolsyra (H₂CO₃)","Saltsyra (HCl)","Flourvätesyra (HF)"],ans:2,exp:"HCl är en stark syra som fullständigt protolyseras i vatten. De övriga är svaga syror."},
+  {q:"En kompetitiv inhibitor:",opts:["Binder till enzymets aktiva yta och liknar substratet","Förändrar enzymets tertiärstruktur permanent","Binder på en annan plats än den aktiva ytan","Ökar enzymets aktiveringsenergi"],ans:0,exp:"Kompetitiv inhibitor liknar substratet och tävlar om bindningsplatsen. Höjer man [S] kan man motverka hämningen."},
+  {q:"Ka = 1,8 × 10⁻⁵ för ättiksyra. Vad är pKa?",opts:["4,74","5,26","−4,74","0,000018"],ans:0,exp:"pKa = −log(1,8×10⁻⁵) = −(−4,74) = 4,74."},
+  {q:"Vilken reaktionstyp sker vid bildning av en ester?",opts:["Additionsreaktion","Substitutionsreaktion","Kondensationsreaktion","Eliminationsreaktion"],ans:2,exp:"Alkohol + karboxylsyra → ester + H₂O. Vatten spjälkas av vid sammanfogning = kondensation."},
+  {q:"Vad är skillnaden mellan amylos och amylopektin i stärkelse?",opts:["Amylos är grenad, amylopektin är rak","Amylos är rak, amylopektin är grenad","De är identiska","Amylos består av fruktos, amylopektin av glukos"],ans:1,exp:"Amylos = lång rak spiralkedja. Amylopektin = grenad struktur. Hög amylopektin = 'snabba' kolhydrater med högt GI."},
+  {q:"Vilken av dessa strukturer stabiliserar en alfa-helix?",opts:["Disulfidbryggor","Van der Waals-bindningar","Vätebindningar längs polypeptidkedjan","Peptidbindningar"],ans:2,exp:"Alpha-helixens spiralstruktur hålls samman av vätebindningar parallellt med spiralets axel."},
+  {q:"Om Q > K i ett jämviktssystem, vad sker?",opts:["Reaktionen går åt höger","Reaktionen går åt vänster","Systemet befinner sig i jämvikt","K ökar tills K = Q"],ans:1,exp:"Q > K innebär att produktkoncentrationen är för hög relativt jämvikt → nettoreaktionen går åt vänster för att nå K."},
+  {q:"Oxidation av en primär alkohol ger:",opts:["En keton","Först en aldehyd, sedan en karboxylsyra","En ester","Inget – tertiär alkohol oxideras ej"],ans:1,exp:"Primär alkohol → (svag oxidation) → aldehyd → (vidare oxidation) → karboxylsyra."},
+  {q:"Fosfolipider bildar dubbelmembran i celler eftersom de är:",opts:["Hydrofila","Hydrofoba","Amfifila (har både hydrofil och hydrofob del)","Polära"],ans:2,exp:"Fosfolipidhuvudet är hydrofilt (fosfat), svansar hydrofoba (fettsyror). Amfifilicitet driver bildning av dubbelmembran."},
+  {q:"Vilken av dessa faktorer påverkar INTE jämviktskonstanten K?",opts:["Temperatur","Katalysator","Typ av reaktion","Rumstemperaturens exakta värde"],ans:1,exp:"En katalysator påverkar hastigheten men inte jämviktsläget eller K-värdet. K bestäms enbart av temperaturen."},
+  {q:"Vad menas med cis-isomeri?",opts:["Spegelbild av en molekyl","Substituenter på samma sida om en dubbelbindning","Substitution på primärt kol","Omättad fettsyra"],ans:1,exp:"Cis/trans-isomeri uppstår kring C=C (ingen fri rotation). Cis = substituenter på samma sida."},
+  {q:"Kw = 1,0 × 10⁻¹⁴. Vad är pH i en neutral lösning vid 25°C?",opts:["0","14","7","1"],ans:2,exp:"Kw = [H⁺][OH⁻]. Neutral → [H⁺] = [OH⁻] = √(10⁻¹⁴) = 10⁻⁷ → pH = 7."},
+  {q:"Vilken bindning förekommer mellan aminosyror i en polypeptidkedja?",opts:["Vätebindning","Disulfidbrygga","Peptidbindning","Glykosidbindning"],ans:2,exp:"Peptidbindningen (–CO–NH–) bildas vid kondensation mellan aminogrupp och karboxylgrupp."},
+  {q:"SN2-reaktioner gynnas av:",opts:["Tertiärt substrat och polart lösningsmedel","Primärt substrat och stark nukleofil","Sekundärt substrat och svag nukleofil","Hög temperatur och svag bas"],ans:1,exp:"SN2 sker i ett steg: stark nukleofil attackerar bakifrån. Primärt substrat ger minst sterik hindering."},
+  {q:"Vilket påstående om enzyminhibitorer är korrekt?",opts:["Kompetitiv inhibitor binder på allosterisk plats","Icke-kompetitiv inhibitor kan motverkas av ökat substrat","Kompetitiv inhibitor kan motverkas av ökat substrat","Alla inhibitorer är irreversibla"],ans:2,exp:"Kompetitiv inhibitor tävlar om aktiva ytan. Ökar man [S] ökar sannolikheten för substrat – inte inhibitor – att binda."},
+  {q:"Glykosidbindningen i cellulosa skiljer sig från stärkelses. Vilken är konsekvensen?",opts:["Cellulosa är mer löslig","Cellulosa bildar spiraler","Cellulosa bildar raka fibrer vi ej kan spjälka","Cellulosa smakar sötare"],ans:2,exp:"β-glykosidbindning i cellulosa → raka kedjor → fibrer med vätebindningar emellan. Vi saknar enzymet cellulas."},
+  {q:"Le Chateliers princip säger att vid ökat tryck (minskad volym) i ett gassystem förskjuts jämvikten:",opts:["Mot sidan med FLER mol gas","Mot sidan med FÄRRE mol gas","Åt höger alltid","Reaktionen stannar"],ans:1,exp:"Ökat tryck motverkas genom att systemet minskar antalet mol gas → jämvikten förskjuts mot sidan med färre gasmolekyler."},
+];
+
+let currentQ = 0, score = 0, answered = false;
+const shuffled = [...QUESTIONS].sort(() => Math.random() - .5);
+
+function renderQuestion() {
+  const q = shuffled[currentQ];
+  document.getElementById('quizQ').textContent = `${currentQ + 1}. ${q.q}`;
+  document.getElementById('quizCount').textContent = `Fråga ${currentQ + 1} / ${shuffled.length}  ·  Poäng: ${score}`;
+  document.getElementById('quizProgress').style.width = ((currentQ / shuffled.length) * 100) + '%';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNext').disabled = true;
+  document.getElementById('quizRestart').style.display = 'none';
+  answered = false;
+
+  const optsEl = document.getElementById('quizOpts');
+  optsEl.innerHTML = q.opts.map((o, i) => `
+    <button class="quiz-opt" onclick="selectAnswer(${i})">${o}</button>
+  `).join('');
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = shuffled[currentQ];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.disabled = true);
+  opts[idx].classList.add(idx === q.ans ? 'correct' : 'wrong');
+  opts[q.ans].classList.add('correct');
+  if (idx === q.ans) score++;
+  const fb = document.getElementById('quizFeedback');
+  fb.textContent = (idx === q.ans ? '✅ Rätt! ' : '❌ Fel. ') + q.exp;
+  fb.className = 'quiz-feedback show ' + (idx === q.ans ? 'good' : 'bad');
+  document.getElementById('quizNext').disabled = false;
+  document.getElementById('quizCount').textContent = `Fråga ${currentQ + 1} / ${shuffled.length}  ·  Poäng: ${score}`;
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= shuffled.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  const pct = Math.round((score / shuffled.length) * 100);
+  document.getElementById('quizQ').textContent = `Quiz klart! 🎉 Du fick ${score} av ${shuffled.length} rätt (${pct}%).`;
+  document.getElementById('quizOpts').innerHTML = '';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizCount').textContent = pct >= 80 ? '⭐ Utmärkt – du kan det här!' : pct >= 60 ? '👍 Bra jobbat! Repetera det du missade.' : '📚 Läs igenom materialet och försök igen!';
+  document.getElementById('quizNext').style.display = 'none';
+  document.getElementById('quizRestart').style.display = 'inline-block';
+  document.getElementById('quizProgress').style.width = '100%';
+}
+
+function initQuiz() {
+  currentQ = 0; score = 0;
+  shuffled.sort(() => Math.random() - .5);
+  document.getElementById('quizNext').style.display = '';
+  document.getElementById('quizRestart').style.display = 'none';
+  renderQuestion();
+}
+
+initQuiz();
+</script>
+</body>
+</html>
